@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170d0b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ธูปมงคล">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg">
+<title>ธูปมงคล | Lucky Incense</title>
+<style>
+:root{--bg:#130b09;--panel:#241511;--panel2:#321d14;--gold:#e9bd6b;--gold2:#ffe5a8;--cream:#fff4df;--muted:#c1a889;--line:#76502d;--red:#9e3e2e;--green:#86c59b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 50% -10%,#684020 0,#24140f 36%,#100907 85%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:10;text-align:center;padding:calc(13px + env(safe-area-inset-top)) 16px 12px;background:#130b0beF;border-bottom:1px solid #76502d;backdrop-filter:blur(14px)}
+.brand{font-family:Georgia,serif;color:var(--gold2);font-size:27px;letter-spacing:1.5px;text-shadow:0 0 18px #d89a44}.tagline{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+nav{display:flex;gap:6px;max-width:780px;margin:10px auto 0;padding:0 10px}nav button{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;background:#25150f;color:var(--muted);padding:10px 4px;font-size:12px}nav button.active{background:linear-gradient(130deg,#f6d88e,#b7772b);color:#241309;font-weight:800;border-color:#ffe2a2}
+main{max-width:780px;margin:auto;padding:15px 13px 42px}.panel{background:linear-gradient(145deg,#382116,#20120e 75%);border:1px solid var(--line);border-radius:20px;padding:15px;margin-bottom:13px;box-shadow:0 12px 35px #0005}
+h2{font-size:18px;color:var(--gold2);margin:0 0 9px}.intro{font-size:12px;color:var(--muted);line-height:1.65;margin:0 0 13px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.deity{border:1px solid #72502f;background:#1a100c;border-radius:15px;padding:6px;color:var(--cream);text-align:left;min-width:0}.deity.selected{border:2px solid var(--gold2);padding:5px;box-shadow:0 0 0 2px #dca94a30,0 0 20px #dca94a28}.deity img{width:100%;height:155px;object-fit:cover;border-radius:10px;display:block;background:#080605}.deity b{font-size:12px;display:block;margin:7px 2px 2px;line-height:1.4}.deity small{font-size:10px;color:var(--muted);display:block;margin:0 2px 4px}
+label{display:block;color:var(--gold2);font-size:13px;margin:13px 0 6px}select,input,textarea{width:100%;padding:12px;border:1px solid #765332;border-radius:11px;background:#170e0b;color:var(--cream);font:inherit;outline:none}textarea{resize:vertical}
+.segment{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.segment button{padding:12px 4px;border-radius:12px;background:#1a100c;border:1px solid var(--line);color:var(--cream);font-weight:800}.segment button.active{background:linear-gradient(135deg,#f5d68c,#b9782d);color:#25150b;border-color:#ffe4a7}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.primary,.secondary,.danger{border-radius:13px;padding:13px 14px;font-weight:800;font-size:14px}.primary{width:100%;border:0;background:linear-gradient(120deg,#f8df9d,#b8782d);color:#25150b;margin-top:14px;box-shadow:0 6px 18px #0004}.secondary{background:#24150f;border:1px solid var(--line);color:var(--gold2)}.danger{background:#3a1713;border:1px solid #8b382a;color:#ffd5c8}
+button:disabled{opacity:.55}
+.stage{text-align:center;padding:14px 4px 2px}.chosen-name{font-weight:850;color:var(--gold2);margin:7px 0 12px;font-size:16px}
+.incense-scene{position:relative;height:340px;max-width:520px;margin:0 auto 10px;display:flex;align-items:flex-end;justify-content:center;isolation:isolate;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 68%,#6a3c1b 0,#30190f 43%,#1b100c 76%);border:1px solid #80552b;box-shadow:inset 0 0 45px #0008}
+.incense-display{position:absolute;z-index:2;bottom:76px;width:82px;height:238px;border:3px solid #d7a653;border-radius:15px 15px 8px 8px;background:linear-gradient(110deg,#a66a2c,#f7d58b 24%,#b97b36 72%,#f5d28b);box-shadow:0 0 24px #e9ae4e55,inset 0 0 12px #fff5;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.incense-display:before{content:"";position:absolute;inset:5px;border:1px solid #fff0b0;border-radius:10px 10px 5px 5px;pointer-events:none;z-index:3}.incense-display img{width:100%;height:100%;object-fit:cover;display:block;opacity:.94;transition:opacity .5s,filter .5s}
+.incense-display.image-fallback img{display:none}.incense-display.image-fallback:after{content:"🙏";font-size:44px;position:absolute;inset:0;display:grid;place-items:center}
+.incense-number{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding-top:32px;font-weight:1000;font-size:clamp(30px,8vw,42px);letter-spacing:2px;color:#71320b;text-shadow:0 1px 0 #fff1b2,0 0 12px #fff1a8;text-align:center;overflow-wrap:anywhere;background:linear-gradient(180deg,#ffe7a5aa,#f5bd54bb 48%,#ffdf8dcc)}
+.incense-ember{position:absolute;z-index:5;top:-5px;left:50%;transform:translateX(-50%);width:15px;height:12px;border-radius:50%;background:#ff8a32;box-shadow:0 0 12px 7px #ff762c;opacity:0}
+.incense-holder{position:absolute;bottom:18px;width:250px;height:76px;z-index:1}.holder-rim{position:absolute;top:0;left:0;width:100%;height:27px;border:5px solid #d99b3c;border-radius:50%;background:linear-gradient(#f5d38b,#8b4c1d);box-shadow:0 0 14px #ffca5b77}.holder-body{position:absolute;top:14px;left:12px;width:226px;height:55px;border:4px solid #a96825;border-top:0;border-radius:0 0 48% 48%;background:linear-gradient(90deg,#6e3518,#d18b36 45%,#713a1c);box-shadow:inset 0 -8px 10px #4c210e}
+.incense-smoke{position:absolute;z-index:1;bottom:286px;width:36px;height:72px;border-left:3px solid #e6dfd2;border-radius:50%;filter:blur(2px);opacity:0}.smoke-one{left:calc(50% - 15px)}.smoke-two{left:calc(50% + 2px);height:58px}
+.burning .incense-ember{opacity:1;animation:flicker .6s infinite alternate}.burning .incense-smoke{opacity:.65;animation:smoke 2s infinite ease-out}.burning .smoke-two{animation:smoke 2.4s .4s infinite ease-out}.burning .incense-display{box-shadow:0 0 38px #ffb52eaa,inset 0 0 15px #fff8}
+@keyframes flicker{to{transform:translateX(-50%) scale(.75);opacity:.65}}@keyframes smoke{0%{transform:translateY(15px) translateX(0) scale(.6);opacity:0}35%{opacity:.6}100%{transform:translateY(-35px) translateX(9px) scale(1.5);opacity:0}}
+.status{font-size:12px;color:var(--muted);min-height:20px}.countdown{font-size:21px;color:var(--gold2);font-weight:900}.result{font-size:clamp(38px,10vw,54px);font-weight:950;letter-spacing:9px;color:#ffe5a5;text-shadow:0 0 24px #ffc052;margin:12px 0}.hidden{display:none!important}.result-card{margin-top:13px;padding:13px;border:1px solid #a97b3e;border-radius:15px;background:radial-gradient(ellipse,#65401d,#24140e);text-align:center}
+.note{font-size:10px;color:#a99172;line-height:1.6;text-align:center;margin-top:10px}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#4b2d19;color:#f4d99d;font-size:10px}
+.record{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #62472d}.record:last-child{border:0}.record strong{font-size:22px;letter-spacing:3px;color:var(--gold2)}.record small{display:block;color:var(--muted);font-size:10px;line-height:1.6}.empty{color:var(--muted);font-size:12px;padding:15px 0;text-align:center}
+.setting{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #62472d;font-size:13px}.setting input{width:20px;accent-color:#d9aa58}
+footer{text-align:center;color:#927a5d;font-size:10px;padding:10px 20px 30px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.deity img{height:185px}.panel{padding:19px}}@media(max-width:380px){.incense-scene{height:310px}.incense-display{height:215px;width:76px}.incense-holder{transform:scale(.88);transform-origin:bottom center}.incense-smoke{bottom:260px}}
+</style></head>
+<body>
+<header><div class="brand">ธูปมงคล</div><div class="tagline">LUCKY INCENSE · ตั้งจิต • จุดธูป • เปิดเลข</div>
+<nav><button class="active" data-tab="incense">🪔 จุดธูป</button><button data-tab="dream">🌙 ทำนายฝัน</button><button data-tab="history">📜 ประวัติ</button><button data-tab="settings">⚙ ตั้งค่า</button></nav></header>
+<main>
+<section id="incense">
+<div class="panel">
+<div class="section-title"><h2>เลือกองค์ศักดิ์สิทธิ์</h2><span class="pill">6 องค์</span></div>
+<p class="intro">เลือกองค์ที่ต้องการระลึกถึงในแต่ละครั้ง ภาพทั้งหมดเป็นภาพที่คุณส่งมา สามารถเลือกองค์เดิมซ้ำหรือเปลี่ยนองค์ใหม่ได้</p>
+<div class="grid" id="deityGrid"></div>
+<label>เลือกรูปแบบเลข (หนึ่งรูปแบบต่อหนึ่งครั้ง)</label>
+<div class="segment" id="digitOptions"><button class="active" data-n="2">เลข 2 ตัว</button><button data-n="3">เลข 3 ตัว</button><button data-n="4">เลข 4 ตัว</button></div>
+<div class="row"><div><label for="duration">เวลาจุดธูป</label><select id="duration"><option value="10">10 วินาที</option><option value="20">20 วินาที</option><option value="30" selected>30 วินาที</option><option value="60">1 นาที</option></select></div><div><label for="wish">คำอธิษฐาน (ไม่บังคับ)</label><input id="wish" maxlength="100" placeholder="ตั้งจิตอธิษฐาน..."></div></div>
+<div class="stage">
+<div id="chosenName" class="chosen-name">ปู่ศรีสุทโธพญานาคราช</div>
+<div class="incense-scene" id="incenseAnim">
+  <div class="incense-smoke smoke-one"></div><div class="incense-smoke smoke-two"></div>
+  <div class="incense-holder"><div class="holder-rim"></div><div class="holder-body"></div></div>
+  <div class="incense-display" id="incenseDisplay"><img id="incenseDeityImage" src="./assets/pu-srisuttho.jpg" alt="องค์ศักดิ์สิทธิ์บนธูป"><div id="incenseNumber" class="incense-number hidden"></div><div class="incense-ember" id="incenseEmber"></div></div>
+</div>
+<div id="status" class="status">เมื่อพร้อมแล้ว กดปุ่มจุดธูปเพื่อเริ่ม</div><div id="countdown" class="countdown"></div>
+<div id="resultCard" class="result-card hidden"><div class="pill">เลขมงคลที่สุ่มได้</div><div id="result" class="result"></div><div id="resultMeta" class="status"></div><div class="row"><button class="secondary" id="shareResult">แชร์ผล</button><button class="secondary" id="copyResult">คัดลอกเลข</button></div></div>
+</div>
+<button class="primary" id="lightBtn">🪔 จุดธูปมงคล</button>
+<div class="note">ระบบสุ่มตัวเลขเพื่อความบันเทิง ไม่ใช่คำทำนายที่ยืนยันได้ และไม่รับประกันผลรางวัล</div>
+</div></section>
+<section id="dream" class="hidden"><div class="panel"><h2>🌙 ทำนายฝัน</h2><p class="intro">พิมพ์ความฝันหรือคำสำคัญ ระบบจะค้นหาจากคลังคำทำนายแบบออฟไลน์ พร้อมแสดงเลขประกอบแยกจากผลธูป</p>
+<label for="dreamText">เล่าความฝันของคุณ</label><textarea id="dreamText" rows="4" maxlength="600" placeholder="ตัวอย่าง: ฝันเห็นงูใหญ่สีทองเลื้อยเข้าบ้าน..."></textarea><button class="primary" id="dreamBtn">ค้นหาความหมายฝัน</button><div id="dreamResult" class="result-card hidden"></div></div>
+<div class="panel"><h2>คำค้นหาที่รองรับ</h2><p class="intro">งู / พญานาค · น้ำ / แม่น้ำ / ทะเล · เด็ก / ทารก · ทอง / เงิน / ทรัพย์ · ยักษ์ / ท้าวเวสสุวรรณ · บ้าน · วัด / พระ · ดอกไม้ · รถ / เดินทาง · ไฟ</p></div></section>
+<section id="history" class="hidden"><div class="panel"><div class="section-title"><h2>📜 ประวัติเลขมงคล</h2><span id="historyCount" class="pill">0 รายการ</span></div><p class="intro">บันทึกผลการจุดธูปและผลทำนายฝันไว้ในอุปกรณ์นี้</p><div id="historyList"></div><div class="row" style="margin-top:13px"><button class="secondary" id="exportHistory">ส่งออก CSV</button><button class="danger" id="clearHistory">ล้างประวัติ</button></div></div></section>
+<section id="settings" class="hidden"><div class="panel"><h2>⚙ ตั้งค่าแอป</h2>
+<div class="setting"><span>🔔 เสียงระฆังมงคลเมื่อเปิดเลข</span><input type="checkbox" id="soundToggle" checked></div>
+<p class="note">เสียงระฆังจะดังหนึ่งครั้งเมื่อเลขปรากฏ และสามารถปิดได้จากสวิตช์นี้</p>
+<div class="setting"><span>สั่นเมื่อเปิดเลข (ถ้าอุปกรณ์รองรับ)</span><input type="checkbox" id="vibrateToggle" checked></div>
+<div class="setting"><span>ยืนยันก่อนล้างประวัติ</span><input type="checkbox" id="confirmToggle" checked></div>
+<p class="intro" style="margin-top:14px">ข้อมูลประวัติจัดเก็บในเบราว์เซอร์ของอุปกรณ์ ไม่ได้ส่งไปยังเซิร์ฟเวอร์ หากล้างข้อมูลเว็บไซต์หรือเปลี่ยนอุปกรณ์ ประวัติอาจสูญหาย</p>
+<button class="secondary" id="installHelp" style="width:100%">วิธีติดตั้งบน iPhone</button></div>
+<div class="panel"><h2>เกี่ยวกับแอป</h2><p class="intro">ธูปมงคล – LUCKY INCENSE รุ่นพัฒนา 2.0 · ใช้งานแบบออฟไลน์ได้หลังเปิดผ่าน HTTPS และโหลดไฟล์ครบครั้งแรก · การสุ่มเป็นการสุ่มเชิงความบันเทิง ไม่เกี่ยวข้องกับการรับประกันโชคลาภหรือผลรางวัล</p></div></section>
+</main><footer>ธูปมงคล – LUCKY INCENSE<br>ความเชื่อส่วนบุคคล โปรดใช้วิจารณญาณ</footer>
+<script>
+const deities=[
+{name:"ปู่ศรีสุทโธพญานาคราช",file:"./assets/pu-srisuttho.jpg",desc:"พญานาคคู่สีเขียวทอง"},
+{name:"พระพิฆเนศประทานทรัพย์",file:"./assets/ganesha.jpg",desc:"องค์พระพิฆเนศสีทอง"},
+{name:"เฮงเฮงกุมารทอง",file:"./assets/heng-heng-kuman.jpg",desc:"กุมารทองเครื่องประดับทอง"},
+{name:"ท้าวเวสสุวรรณ",file:"./assets/thao-wessuwan.jpg",desc:"องค์ท้าวเวสสุวรรณชุดแดง"},
+{name:"พญาศรีสัตตนาคราช",file:"./assets/phaya-srisattanakharat.webp",desc:"พญานาคสีทองพ่นน้ำ"},
+{name:"เทพเทวดาประทานพร",file:"./assets/thep-prathan-phon.jpg",desc:"ภาพเทพเทวดาและเทวดาประทานพร"}
+];
+const $=id=>document.getElementById(id);let selected=0,digits=2,busy=false,interval=null,lastResult=null;
+const safeRead=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch(e){return def}};
+const getHistory=()=>safeRead("luckyIncenseHistoryV2",[]);
+const saveHistory=r=>{let h=getHistory();h.unshift(r);localStorage.setItem("luckyIncenseHistoryV2",JSON.stringify(h.slice(0,300)));renderHistory()};
+function assetURL(path){return new URL(path,document.baseURI).href}
+function bindImage(img,path,container){img.onerror=()=>{container?.classList.add("image-fallback");img.removeAttribute("src")};img.onload=()=>container?.classList.remove("image-fallback");img.src=assetURL(path)}
+function renderDeities(){$("deityGrid").innerHTML=deities.map((d,i)=>`<button class="deity ${i===selected?"selected":""}" data-i="${i}"><img loading="lazy" src="${assetURL(d.file)}" alt="${d.name}"><b>${d.name}</b><small>${d.desc}</small></button>`).join("");document.querySelectorAll(".deity").forEach(b=>{const img=b.querySelector("img");img.onerror=()=>{img.style.display="none";b.classList.add("image-fallback-card")};b.onclick=()=>{if(busy)return;selected=+b.dataset.i;renderDeities();bindImage($("incenseDeityImage"),deities[selected].file,$("incenseDisplay"));$("incenseNumber").classList.add("hidden");$("incenseDeityImage").classList.remove("hidden");$("chosenName").textContent=deities[selected].name;$("resultCard").classList.add("hidden");$("status").textContent="เลือกองค์เรียบร้อย ตั้งจิตอธิษฐานได้เลย"}})}
+bindImage($("incenseDeityImage"),deities[selected].file,$("incenseDisplay"));renderDeities();
+renderDeities();
+document.querySelectorAll("#digitOptions button").forEach(b=>b.onclick=()=>{if(busy)return;digits=+b.dataset.n;document.querySelectorAll("#digitOptions button").forEach(x=>x.classList.toggle("active",x===b));$("resultCard").classList.add("hidden")});
+let bellAudioContext=null;
+function prepareBellAudio(){
+  try{
+    const C=window.AudioContext||window.webkitAudioContext;
+    if(!C)return;
+    if(!bellAudioContext)bellAudioContext=new C();
+    if(bellAudioContext.state==="suspended")bellAudioContext.resume().catch(()=>{});
+  }catch(e){}
+}
+function playBell(){
+  if(!$("soundToggle").checked)return;
+  try{
+    prepareBellAudio();
+    const c=bellAudioContext;if(!c)return;
+    const now=c.currentTime;
+    const master=c.createGain();master.gain.setValueAtTime(0.72,now);
+    const delay=c.createDelay(1);delay.delayTime.value=0.24;
+    const echo=c.createGain();echo.gain.value=0.19;
+    const feedback=c.createGain();feedback.gain.value=0.22;
+    master.connect(c.destination);master.connect(delay);delay.connect(echo);echo.connect(c.destination);echo.connect(feedback);feedback.connect(delay);
+    const partials=[
+      {f:660,a:.22,d:2.6},{f:990,a:.13,d:2.1},
+      {f:1320,a:.09,d:1.8},{f:1760,a:.055,d:1.35},
+      {f:2640,a:.025,d:.9},{f:3960,a:.012,d:.65}
+    ];
+    partials.forEach(p=>{
+      const osc=c.createOscillator(),gain=c.createGain();
+      osc.type="sine";osc.frequency.setValueAtTime(p.f,now);
+      gain.gain.setValueAtTime(.0001,now);
+      gain.gain.exponentialRampToValueAtTime(p.a,now+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,now+p.d);
+      osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+p.d+.04);
+    });
+    setTimeout(()=>{try{master.disconnect();delay.disconnect();echo.disconnect();feedback.disconnect()}catch(e){}},3600);
+  }catch(e){}
+}
+function randomDigits(n){let out="";if(window.crypto?.getRandomValues){const a=new Uint32Array(n);crypto.getRandomValues(a);for(let x of a)out+=x%10}else for(let i=0;i<n;i++)out+=Math.floor(Math.random()*10);return out}
+$("lightBtn").onclick=()=>{if(busy)return;prepareBellAudio();busy=true;let total=+$("duration").value,left=total;$("resultCard").classList.add("hidden");$("incenseNumber").classList.add("hidden");$("incenseDeityImage").classList.remove("hidden");$("incenseAnim").classList.add("burning");$("lightBtn").disabled=true;$("lightBtn").textContent="กำลังจุดธูป...";$("status").textContent="กำลังจุดธูป โปรดตั้งจิตอธิษฐาน";$("countdown").textContent=left+" วินาที";interval=setInterval(()=>{left--;$("countdown").textContent=left>0?left+" วินาที":"กำลังเปิดเลข...";if(left<=0){clearInterval(interval);const number=randomDigits(digits);lastResult={type:"incense",deity:deities[selected].name,digits,number,wish:$("wish").value.trim(),date:new Date().toISOString()};$("incenseDeityImage").classList.add("hidden");$("incenseNumber").textContent=number;$("incenseNumber").classList.remove("hidden");$("result").textContent=number;$("resultMeta").textContent=deities[selected].name+" · "+new Date().toLocaleString("th-TH");$("resultCard").classList.remove("hidden");$("status").textContent="ครบเวลาจุดธูปแล้ว";$("countdown").textContent="";$("lightBtn").disabled=false;$("lightBtn").textContent="จุดธูปอีกครั้ง";busy=false;playBell();if($("vibrateToggle").checked&&navigator.vibrate)navigator.vibrate([100,60,180]);saveHistory(lastResult)}},1000)};
+const dreamData=[
+{keys:["งู","พญานาค"],meaning:"ฝันเห็นงูหรือพญานาค",detail:"ตามความเชื่อในตำราทำนายฝันบางแนว มักเชื่อมโยงกับการเปลี่ยนแปลง ความสัมพันธ์ หรือโอกาสใหม่",nums:["56","65","569"]},
+{keys:["น้ำ","แม่น้ำ","ทะเล","น้ำท่วม"],meaning:"ฝันเกี่ยวกับน้ำ",detail:"มักใช้ตีความเชื่อมโยงกับอารมณ์ การเดินทาง และการเปลี่ยนแปลงในชีวิต",nums:["25","52","259"]},
+{keys:["เด็ก","กุมาร","ทารก","ลูก"],meaning:"ฝันเห็นเด็กหรือทารก",detail:"มักตีความเป็นสัญลักษณ์ของการเริ่มต้น สิ่งใหม่ หรือข่าวคราว",nums:["13","31","139"]},
+{keys:["ทอง","เงิน","ทรัพย์","แหวน","สร้อย"],meaning:"ฝันเห็นทองหรือทรัพย์สิน",detail:"ตามความเชื่ออาจเชื่อมโยงกับโอกาส ความมั่นคง และสิ่งที่มีคุณค่า",nums:["89","98","889"]},
+{keys:["ยักษ์","ท้าวเวสสุวรรณ"],meaning:"ฝันเห็นยักษ์หรือผู้คุ้มครอง",detail:"อาจตีความเชิงสัญลักษณ์ถึงการปกป้อง การเผชิญอุปสรรค และความกล้าหาญ",nums:["39","93","359"]},
+{keys:["บ้าน","เรือน"],meaning:"ฝันเห็นบ้านหรือเรือน",detail:"มักเชื่อมโยงกับครอบครัว ความมั่นคง และเรื่องภายในบ้าน",nums:["14","41","414"]},
+{keys:["วัด","พระ","พระพุทธรูป","ทำบุญ"],meaning:"ฝันเห็นวัดหรือพระ",detail:"ในความเชื่อมักสื่อถึงการหาที่พึ่งทางใจ ความสงบ หรือการเริ่มต้นสิ่งที่ดี",nums:["ทำบุญ","ธรรมะ","ใจสงบ"]},
+{keys:["ดอกไม้","บัว"],meaning:"ฝันเห็นดอกไม้หรือดอกบัว",detail:"อาจสื่อถึงความงอกงาม ความหวัง และความสัมพันธ์ที่ดี",nums:["26","62","269"]},
+{keys:["รถ","เดินทาง","เรือ","เครื่องบิน"],meaning:"ฝันเกี่ยวกับยานพาหนะหรือการเดินทาง",detail:"มักเชื่อมโยงกับการเปลี่ยนเส้นทาง การตัดสินใจ หรือการเดินทางในชีวิต",nums:["เดินทาง","เปลี่ยนแปลง","โอกาส"]},
+{keys:["ไฟ","ไฟไหม้","เทียน"],meaning:"ฝันเห็นไฟหรือแสงสว่าง",detail:"อาจตีความเป็นพลัง ความกระตือรือร้น หรือสถานการณ์ที่ต้องใส่ใจ",nums:["ไฟ","พลัง","ระวัง"]}
+];
+$("dreamBtn").onclick=()=>{const t=$("dreamText").value.trim();if(!t){$("dreamResult").innerHTML="<p>กรุณาพิมพ์รายละเอียดความฝันก่อน</p>";$("dreamResult").classList.remove("hidden");return}const found=dreamData.find(x=>x.keys.some(k=>t.includes(k)));const item=found||{meaning:"ยังไม่พบคำสำคัญตรงกับคลังตัวอย่าง",detail:"ลองเพิ่มคำสำคัญหรือรายละเอียดของสิ่งที่เห็นในความฝัน คลังนี้เป็นฐานข้อมูลตัวอย่างที่ทำงานแบบออฟไลน์",nums:["ยังไม่มีเลข"]};const nums=item.nums.join(" · ");$("dreamResult").innerHTML=`<span class="pill">ผลทำนายฝัน · แยกจากเลขธูป</span><h2 style="margin-top:10px">${item.meaning}</h2><p class="intro">${item.detail}</p><div class="result" style="font-size:27px;letter-spacing:2px">${nums}</div><p class="note">เป็นความเชื่อและข้อมูลตัวอย่างเพื่อความบันเทิง ไม่ใช่ข้อเท็จจริงหรือคำแนะนำในการเสี่ยงโชค</p>`;$("dreamResult").classList.remove("hidden");saveHistory({type:"dream",deity:"ทำนายฝัน",digits:0,number:nums,wish:t,date:new Date().toISOString()})};
+function renderHistory(){const h=getHistory();$("historyCount").textContent=h.length+" รายการ";$("historyList").innerHTML=h.length?h.map(r=>`<div class="record"><div><b>${r.type==="dream"?"🌙 ทำนายฝัน":"🪔 "+r.deity}</b><small>${new Date(r.date).toLocaleString("th-TH")}${r.type==="incense"?" · "+r.digits+" ตัว":""}${r.wish?" · "+r.wish.replace(/[&<>"]/g,""):""}</small></div><strong>${r.number}</strong></div>`).join(""):'<div class="empty">ยังไม่มีประวัติ</div>'}
+$("clearHistory").onclick=()=>{if(!$("confirmToggle").checked||confirm("ต้องการล้างประวัติทั้งหมดใช่หรือไม่?")){localStorage.removeItem("luckyIncenseHistoryV2");renderHistory()}};
+$("exportHistory").onclick=()=>{const rows=[["ประเภท","องค์/รายการ","จำนวนหลัก","เลข","รายละเอียด","วันที่"],...getHistory().map(r=>[r.type==="dream"?"ทำนายฝัน":"จุดธูป",r.deity,r.digits,r.number,r.wish,new Date(r.date).toLocaleString("th-TH")])];const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="lucky_incense_history.csv";a.click();URL.revokeObjectURL(a.href)};
+$("shareResult").onclick=async()=>{if(!lastResult)return;const msg=`ธูปมงคล – LUCKY INCENSE\n${lastResult.deity}\nเลข ${lastResult.digits} ตัว: ${lastResult.number}\n${new Date(lastResult.date).toLocaleString("th-TH")}\nสุ่มเพื่อความบันเทิง`;if(navigator.share){try{await navigator.share({title:"เลขมงคลจากธูป",text:msg})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(msg);alert("คัดลอกข้อความแล้ว")}};
+$("copyResult").onclick=async()=>{if(lastResult){try{await navigator.clipboard.writeText(lastResult.number);$("copyResult").textContent="คัดลอกแล้ว"}catch(e){alert("เลขที่ได้: "+lastResult.number)}}};
+$("installHelp").onclick=()=>alert("วิธีติดตั้งบน iPhone:\n1. เปิดลิงก์แอปผ่าน Safari (ต้องเป็นเว็บไซต์ HTTPS)\n2. กดปุ่ม Share\n3. เลือก Add to Home Screen\n4. กด Add\n\nเปิดแอปครั้งแรกขณะออนไลน์เพื่อบันทึกไฟล์สำหรับใช้งานออฟไลน์");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["incense","dream","history","settings"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="history")renderHistory()});
+renderHistory();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>

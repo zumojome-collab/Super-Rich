@@ -1,0 +1,19 @@
+{
+  "name": "ธูปมงคล – Lucky Incense",
+  "short_name": "ธูปมงคล",
+  "lang": "th",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#130b09",
+  "theme_color": "#170d0b",
+  "description": "แอปจุดธูปมงคล ทำนายฝัน และบันทึกเลขเพื่อความบันเทิง",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
